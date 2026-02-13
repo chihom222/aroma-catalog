@@ -1,0 +1,19 @@
+# Python scripts (開発用)
+*.py
+
+# macOS
+.DS_Store
+
+# 一時ファイル
+*.txt
+aromas_extracted.json
+
+# エディタ
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ログ
+*.log

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma Encyclopedia - アロマ図鑑</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <h1 class="header-title">Aroma Encyclopedia</h1>
+        <p class="header-subtitle">香りで繋がる、心と身体の物語</p>
+    </header>
+
+    <!-- 検索・フィルターエリア -->
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="アロマの名前で検索..." class="search-input">
+        </div>
+        <div class="filter-tabs">
+            <button class="tab-btn active" data-tab="type">香りの系統</button>
+            <button class="tab-btn" data-tab="effect">効能</button>
+        </div>
+        <div class="filter-box" id="filterType">
+            <button class="filter-btn active" data-filter="all" data-filter-type="type">すべて</button>
+            <button class="filter-btn" data-filter="フローラル系" data-filter-type="type">フローラル系</button>
+            <button class="filter-btn" data-filter="ウッディ系" data-filter-type="type">ウッディ系</button>
+            <button class="filter-btn" data-filter="シトラス系" data-filter-type="type">シトラス系</button>
+            <button class="filter-btn" data-filter="スパイス系" data-filter-type="type">スパイス系</button>
+            <button class="filter-btn" data-filter="ハーブ系" data-filter-type="type">ハーブ系</button>
+            <button class="filter-btn" data-filter="レジン系" data-filter-type="type">レジン系</button>
+            <button class="filter-btn" data-filter="エキゾチック系" data-filter-type="type">エキゾチック系</button>
+        </div>
+        <div class="filter-box" id="filterEffect" style="display: none;">
+            <button class="filter-btn active" data-filter="all" data-filter-type="effect">すべて</button>
+            <button class="filter-btn" data-filter="リラックス" data-filter-type="effect">リラックス</button>
+            <button class="filter-btn" data-filter="集中力" data-filter-type="effect">集中力</button>
+            <button class="filter-btn" data-filter="自己愛" data-filter-type="effect">自己愛</button>
+            <button class="filter-btn" data-filter="気分向上" data-filter-type="effect">気分向上</button>
+            <button class="filter-btn" data-filter="活力" data-filter-type="effect">活力</button>
+            <button class="filter-btn" data-filter="恋愛運" data-filter-type="effect">恋愛運</button>
+        </div>
+    </div>
+
+    <!-- アロマカード一覧 -->
+    <main class="gallery" id="aromaGallery">
+        <!-- カードはJavaScriptで動的に生成 -->
+    </main>
+
+    <!-- 詳細モーダル -->
+    <div class="modal" id="aromaModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="" alt="" class="modal-image">
+                </div>
+                <div class="modal-info">
+                    <h2 class="modal-name" id="modalName"></h2>
+                    <p class="modal-latin" id="modalLatin"></p>
+                    <div class="modal-categories" id="modalCategories"></div>
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">性質</h3>
+                        <p class="modal-properties" id="modalProperties"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">あなたへのメッセージ</h3>
+                        <p class="modal-message" id="modalMessage"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

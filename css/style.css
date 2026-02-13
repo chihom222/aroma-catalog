@@ -1,0 +1,461 @@
+/* ========================================
+   グローバル設定
+======================================== */
+:root {
+    --color-primary: #C9A66B; /* ゴールド */
+    --color-secondary: #8B7355; /* ブラウン */
+    --color-bg: #FAF8F3; /* アイボリー */
+    --color-text: #3E3E3E;
+    --color-text-light: #6E6E6E;
+    --color-white: #FFFFFF;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif JP', serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   ヘッダー
+======================================== */
+.header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(135deg, var(--color-white) 0%, var(--color-bg) 100%);
+}
+
+.header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.header-subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   コントロールエリア（検索・フィルター）
+======================================== */
+.controls {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.search-box {
+    margin-bottom: 24px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 500px;
+    padding: 16px 24px;
+    font-size: 1rem;
+    font-family: 'Noto Serif JP', serif;
+    border: 1px solid #E0DDD5;
+    border-radius: 50px;
+    background-color: var(--color-white);
+    transition: var(--transition);
+    display: block;
+    margin: 0 auto;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.1);
+}
+
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    padding: 10px 28px;
+    font-size: 0.95rem;
+    font-family: 'Noto Serif JP', serif;
+    border: none;
+    background-color: transparent;
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 400;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn:hover {
+    color: var(--color-primary);
+}
+
+.tab-btn.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    font-weight: 600;
+}
+
+.filter-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-btn {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-family: 'Noto Serif JP', serif;
+    border: 1px solid var(--color-primary);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 400;
+}
+
+.filter-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* ========================================
+   ギャラリー（カード一覧）
+======================================== */
+.gallery {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.aroma-card {
+    background-color: var(--color-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.aroma-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.aroma-card.hidden {
+    display: none;
+}
+
+.card-image-container {
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.aroma-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.card-color-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.1;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 6px;
+}
+
+.card-latin {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--color-text-light);
+    margin-bottom: 16px;
+}
+
+.card-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.card-category {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    background-color: var(--color-bg);
+    color: var(--color-secondary);
+    border-radius: 12px;
+    font-weight: 400;
+}
+
+.card-message-preview {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    line-height: 1.7;
+}
+
+/* ========================================
+   モーダル（詳細表示）
+======================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--color-white);
+    border-radius: 20px;
+    max-width: 1000px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--color-text);
+    font-size: 1.8rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.modal-close:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.modal-image-container {
+    width: 100%;
+    height: auto;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+}
+
+.modal-name {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.modal-latin {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--color-text-light);
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+}
+
+.modal-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.modal-category {
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 20px;
+}
+
+.modal-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.modal-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.modal-section-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.modal-properties {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    line-height: 1.8;
+}
+
+.modal-message {
+    font-size: 1.05rem;
+    color: var(--color-text);
+    line-height: 2;
+    font-weight: 300;
+}
+
+/* ========================================
+   レスポンシブ（iPad最適化）
+======================================== */
+@media (max-width: 768px) {
+    .header-title {
+        font-size: 2.2rem;
+    }
+
+    .modal-content {
+        width: 95%;
+    }
+
+    .modal-info {
+        padding: 30px 20px;
+    }
+
+    .modal-name {
+        font-size: 1.6rem;
+    }
+}
+
+/* iPadの横向き表示最適化 */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* タッチデバイス用の調整 */
+@media (hover: none) {
+    .aroma-card:active {
+        transform: scale(0.98);
+    }
+}
